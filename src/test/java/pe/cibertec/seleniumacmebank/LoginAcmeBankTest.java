@@ -17,20 +17,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
         @BeforeEach
         void setUp() throws Exception {
 
-            // 1 y 2. Inicializar Chrome WebDriver
             driver = new ChromeDriver();
 
-            // 3. Maximizar ventana
             driver.manage().window().maximize();
 
-            // 4. Eliminar cookies
             driver.manage().deleteAllCookies();
 
-            // 5. Espera implícita de 10 segundos
             driver.manage().timeouts()
                     .implicitlyWait(Duration.ofSeconds(10));
 
-            // 6. Navegar al HTML
             String ruta = Path.of("src/test/resources/login_acmebank.html")
                     .toAbsolutePath()
                     .toUri()
@@ -63,6 +58,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
             String mensaje = driver.findElement(By.id("mensaje")).getText();
 
             assertEquals("Credenciales inválidas", mensaje);
+        }
+        @Test
+        void escenario3_camposVacios() {
+            driver.findElement(By.id("loginBtn")).click();
+
+            String mensaje = driver.findElement(By.id("mensaje")).getText();
+
+            assertEquals("Todos los campos son obligatorios", mensaje);
         }
     }
 
