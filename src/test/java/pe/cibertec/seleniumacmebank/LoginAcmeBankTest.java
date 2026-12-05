@@ -54,6 +54,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
             assertEquals("Bienvenido, admin", mensaje);
         }
+        @Test
+        void escenario2_credencialesInvalidas() {
+            driver.findElement(By.id("username")).sendKeys("usuario");
+            driver.findElement(By.id("password")).sendKeys("incorrecta");
+            driver.findElement(By.id("loginBtn")).click();
+
+            String mensaje = driver.findElement(By.id("mensaje")).getText();
+
+            assertEquals("Credenciales inválidas", mensaje);
+        }
     }
 
 
