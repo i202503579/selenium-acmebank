@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.By;
+import org.junit.jupiter.api.AfterEach;
 import java.time.Duration;
 import java.nio.file.Path;
 
@@ -66,6 +67,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
             String mensaje = driver.findElement(By.id("mensaje")).getText();
 
             assertEquals("Todos los campos son obligatorios", mensaje);
+        }
+        @AfterEach
+        void tearDown() {
+            if (driver != null) {
+                driver.quit();
+            }
         }
     }
 
