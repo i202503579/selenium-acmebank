@@ -4,7 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-
+import org.openqa.selenium.By;
 import java.time.Duration;
 import java.nio.file.Path;
 
@@ -43,6 +43,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
         void verificarAperturaPaginaLogin() {
             assertEquals("ACME Bank - Login", driver.getTitle());
 
+        }
+        @Test
+        void escenario1_loginExitoso() {
+            driver.findElement(By.id("username")).sendKeys("admin");
+            driver.findElement(By.id("password")).sendKeys("12345");
+            driver.findElement(By.id("loginBtn")).click();
+
+            String mensaje = driver.findElement(By.id("mensaje")).getText();
+
+            assertEquals("Bienvenido, admin", mensaje);
         }
     }
 
